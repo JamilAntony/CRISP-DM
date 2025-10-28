@@ -1,0 +1,302 @@
+# ============================================================================
+# .gitignore para Proyecto de Análisis de Noticias con CRISP-DM
+# ============================================================================
+
+# ============================================================================
+# ARCHIVOS ESPECÍFICOS DE LINUX
+# ============================================================================
+
+# Archivos de configuración específicos de Linux
+.env_fedora
+.linux_env_local
+
+# Archivos de shell generados automáticamente
+*.pid
+*.lock
+nohup.out
+
+# Core dumps
+core.*
+*.core
+
+# Archivos de systemd (si se usa como servicio)
+*.service.bak
+
+# ============================================================================
+# ENTORNOS VIRTUALES Y PYTHON
+# ============================================================================
+
+# Entornos virtuales
+venv/
+env/
+ENV/
+.env
+.venv
+test_venv/
+conda_env/
+pyenv/
+
+# Python compilado
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribución / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# PyInstaller
+*.manifest
+*.spec
+
+# ============================================================================
+# ARCHIVOS DE DATOS Y MODELOS
+# ============================================================================
+
+# Datasets y archivos CSV grandes
+data/raw/*.csv
+data/processed/*.csv
+data/external/*.csv
+complete_dataset.csv
+*.large.csv
+test_data.csv
+
+# Modelos entrenados y caches
+models/
+*.pkl
+*.joblib
+*.h5
+*.hdf5
+*.model
+*.sav
+
+# Archivos de caché de machine learning
+.sklearn_cache/
+.gensim_cache/
+.spacy_cache/
+
+# Archivos temporales de procesamiento
+temp/
+tmp/
+*.tmp
+*.temp
+
+# ============================================================================
+# LOGS Y ARCHIVOS DE CONFIGURACIÓN
+# ============================================================================
+
+# Logs
+*.log
+logs/
+analisis.log
+app.log
+debug.log
+error.log
+
+# Archivos de configuración sensibles
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+config_local.py
+secrets.json
+credentials.json
+api_keys.txt
+
+# ============================================================================
+# STREAMLIT Y APLICACIONES WEB
+# ============================================================================
+
+# Streamlit
+.streamlit/
+streamlit_cache/
+.streamlit_cache/
+
+# Flask/Django (si se usa)
+instance/
+.webassets-cache
+
+# ============================================================================
+# JUPYTER NOTEBOOKS Y ANÁLISIS
+# ============================================================================
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Jupyter Notebook outputs (opcional - descomenta si no quieres outputs)
+# *.ipynb
+
+# IPython
+profile_default/
+ipython_config.py
+
+# ============================================================================
+# HERRAMIENTAS DE DESARROLLO
+# ============================================================================
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Spyder
+.spyderproject
+.spyproject
+
+# PyCharm
+.idea/
+
+# ============================================================================
+# TESTING Y COBERTURA
+# ============================================================================
+
+# Testing
+.tox/
+.coverage
+.coverage.*
+.cache
+.pytest_cache/
+.hypothesis/
+htmlcov/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ============================================================================
+# DOCUMENTACIÓN
+# ============================================================================
+
+# Documentación generada
+docs/_build/
+target/
+
+# ============================================================================
+# SISTEMA OPERATIVO
+# ============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msix
+*.msm
+*.msp
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
+
+# ============================================================================
+# ARCHIVOS ESPECÍFICOS DEL PROYECTO
+# ============================================================================
+
+# Archivos de prueba temporal
+test_*.py
+debug_*.py
+temp_*.py
+scratch_*.py
+
+# Resultados de análisis
+resultados/
+outputs/
+reports/generated/
+visualizations/temp/
+
+# Archivos de backup
+*.bak
+*.backup
+*.orig
+
+# Archivos de base de datos local
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================================================
+# HERRAMIENTAS DE ANÁLISIS DE DATOS
+# ============================================================================
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# DVC (Data Version Control)
+.dvc/
+.dvcignore
+
+# Weights & Biases
+wandb/
+
+# TensorBoard
+runs/
+logs/tensorboard/
+
+# ============================================================================
+# ARCHIVOS DE CONFIGURACIÓN LOCALES
+# ============================================================================
+
+# Configuraciones locales específicas del usuario
+local_config.py
+user_settings.json
+personal_notes.md
+
+# Archivos de desarrollo temporal
+TODO.md
+NOTES.md
+development_log.md
+
+# ============================================================================
+# FINAL - NO IGNORAR ARCHIVOS IMPORTANTES
+# ============================================================================
+
+# Asegurar que estos archivos importantes NO se ignoren
+!requirements.txt
+!README.md
+!config.py
+!src/
+!notebooks/README.md
+!data/README.md

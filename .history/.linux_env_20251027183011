@@ -1,0 +1,84 @@
+# .linux_env - Configuración específica para entornos Linux
+# Este archivo se carga automáticamente en sistemas Linux
+
+# Configuración de PATH para scripts
+export PATH="$PWD/scripts:$PATH"
+export PATH="$PWD/venv/bin:$PATH"
+
+# Variables del proyecto
+export PROJECT_ROOT="$PWD"
+export CRISP_DM_DATA_DIR="$PWD/data"
+export CRISP_DM_RESULTS_DIR="$PWD/resultados"
+export CRISP_DM_LOGS_DIR="$PWD/logs"
+
+# Configuración de Python
+export PYTHONPATH="$PWD/src:$PYTHONPATH"
+export PYTHONIOENCODING="utf-8"
+
+# Configuración de locale para caracteres especiales
+export LANG="es_ES.UTF-8"
+export LC_ALL="es_ES.UTF-8"
+
+# Configuración de herramientas
+export STREAMLIT_SERVER_PORT=8501
+export STREAMLIT_SERVER_ADDRESS="0.0.0.0"
+
+# Optimizaciones para Linux
+export OMP_NUM_THREADS=$(nproc)
+export NUMBA_NUM_THREADS=$(nproc)
+
+# Función para activar entorno rápidamente
+activate_env() {
+    source venv/bin/activate
+    echo "🐍 Entorno virtual activado"
+    echo "📊 Proyecto: Analizador de Noticias CRISP-DM"
+    echo "📍 Directorio: $PWD"
+}
+
+# Función para ejecutar análisis rápido
+quick_analysis() {
+    if [ -z "$1" ]; then
+        echo "❌ Uso: quick_analysis <archivo.csv>"
+        return 1
+    fi
+    
+    if [ ! -f "$1" ]; then
+        echo "❌ Archivo $1 no encontrado"
+        return 1
+    fi
+    
+    echo "📊 Ejecutando análisis rápido: $1"
+    source venv/bin/activate
+    python run_analysis.py "$1" --topics 6
+}
+
+# Función para iniciar dashboard rápido
+quick_dashboard() {
+    echo "🌐 Iniciando dashboard..."
+    source venv/bin/activate
+    streamlit run src/dashboard.py
+}
+
+# Función para verificar estado del proyecto
+check_status() {
+    echo "🔍 Estado del proyecto:"
+    echo "  📁 Directorio: $PWD"
+    echo "  🐍 Python: $(python3 --version 2>/dev/null || echo 'No encontrado')"
+    echo "  📦 Entorno virtual: $([ -d 'venv' ] && echo 'Configurado' || echo 'No configurado')"
+    echo "  📊 Datos: $(find data -name '*.csv' 2>/dev/null | wc -l) archivos CSV"
+    echo "  📈 Resultados: $(find resultados -name '*.csv' 2>/dev/null | wc -l) análisis guardados"
+}
+
+# Alias útiles
+alias analyze='quick_analysis'
+alias dashboard='quick_dashboard'
+alias status='check_status'
+alias activate='activate_env'
+
+# Mostrar ayuda al cargar
+echo "🐧 Configuración de Linux cargada"
+echo "Comandos disponibles:"
+echo "  activate          - Activar entorno virtual"
+echo "  analyze <file>    - Ejecutar análisis rápido"
+echo "  dashboard         - Iniciar dashboard"
+echo "  status            - Ver estado del proyecto"
